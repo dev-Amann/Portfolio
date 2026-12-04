@@ -1,0 +1,379 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, education, skillGroups, certifications } from '../data/site';
+---
+
+<BaseLayout
+  title={`About — ${siteConfig.name}`}
+  description={`Education, technical skills, and background of ${siteConfig.name}, a 2026 B.Sc. IT graduate and MCA student in Mumbai.`}
+>
+  <section class="page-hero container">
+    <p class="eyebrow">About</p>
+    <h1 class="font-serif page-title">
+      B.Sc. IT graduate building Python backends and web applications.
+    </h1>
+    <div class="prose-intro">
+      <p>
+        I completed my B.Sc. in Information Technology from VIVA College, Virar West (University of
+        Mumbai) in 2026 with a 7.23 CGPA, and I am currently pursuing a Master of Computer
+        Applications (MCA) through IGNOU.
+      </p>
+      <p>
+        My primary focus is Python backend development with Flask and FastAPI, relational databases
+        like MySQL, and frontend interfaces with React.js, HTML5, CSS3, and JavaScript. Long term,
+        I am working along a path from Python backend development into full-stack systems and AI
+        engineering.
+      </p>
+    </div>
+
+    <div class="hero-actions">
+      <a href="/work" class="btn-primary">View projects &#8594;</a>
+      {
+        siteConfig.resumePath ? (
+          <a href={siteConfig.resumePath} download class="btn-secondary">
+            Download Resume PDF
+          </a>
+        ) : (
+          <button type="button" class="btn-secondary" id="resume-placeholder-btn">
+            Download Resume PDF
+          </button>
+        )
+      }
+    </div>
+    {
+      !siteConfig.resumePath && (
+        <p class="resume-status font-mono" id="resume-status" aria-live="polite" />
+      )
+    }
+  </section>
+
+  <div class="container">
+    <hr class="section-rule" />
+  </div>
+
+  <section class="section container">
+    <div class="section-grid">
+      <div class="section-label">
+        <p class="eyebrow">01 / Education</p>
+        <h2 class="font-serif section-heading">Academic Background</h2>
+      </div>
+
+      <div class="timeline">
+        {
+          education.map((item) => (
+            <article class="timeline-item">
+              <p class="timeline-period font-mono">{item.period}</p>
+              <div class="timeline-body">
+                <h3>{item.degree}</h3>
+                <p class="timeline-meta">
+                  {item.institution} &middot; {item.location}
+                </p>
+                <p class="timeline-details">{item.details}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <hr class="section-rule" />
+  </div>
+
+  <section class="section container">
+    <div class="section-grid">
+      <div class="section-label">
+        <p class="eyebrow">02 / Capabilities</p>
+        <h2 class="font-serif section-heading">Technical Stack</h2>
+      </div>
+
+      <div class="skills-grid">
+        {
+          skillGroups.map((group) => (
+            <div class="skill-group">
+              <h3 class="skill-title font-mono">{group.category}</h3>
+              <ul class="skill-list">
+                {group.items.map((skill) => (
+                  <li>{skill}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <hr class="section-rule" />
+  </div>
+
+  <section class="section container">
+    <div class="section-grid">
+      <div class="section-label">
+        <p class="eyebrow">03 / Programs</p>
+        <h2 class="font-serif section-heading">Certifications &amp; Activities</h2>
+      </div>
+
+      <ul class="cert-list">
+        {
+          certifications.map((cert) => (
+            <li class="cert-item">
+              <div class="cert-main">
+                <span class="cert-title">{cert.title}</span>
+                <span class="cert-meta font-mono">
+                  {cert.provider}
+                  {cert.date && ` · ${cert.date}`}
+                </span>
+              </div>
+              {cert.credentialUrl && (
+                <a
+                  href={cert.credentialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cert-link font-mono"
+                >
+                  View certificate &#8599;
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const resumeBtn = document.getElementById('resume-placeholder-btn');
+  const resumeStatus = document.getElementById('resume-status');
+
+  if (resumeBtn && resumeStatus) {
+    resumeBtn.addEventListener('click', () => {
+      resumeStatus.textContent =
+        'Resume PDF is not attached yet. Please reach out via Contact or LinkedIn for a copy.';
+    });
+  }
+</script>
+
+<style>
+  .page-hero {
+    padding-block: clamp(2.25rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .page-title {
+    font-size: var(--text-3xl);
+    max-width: 19ch;
+    margin-top: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .prose-intro {
+    max-width: var(--reading-max);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-size: var(--text-lg);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2rem;
+  }
+
+  .resume-status {
+    margin-top: 0.75rem;
+    min-height: 1.2em;
+    font-size: var(--text-xs);
+    color: var(--accent);
+  }
+
+  .section {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .section-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .section-grid > * {
+    min-width: 0;
+  }
+
+  .section-heading {
+    font-size: var(--text-2xl);
+    margin-top: 0.5rem;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .timeline-body {
+    min-width: 0;
+  }
+
+  .timeline-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .timeline-period {
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+    padding-top: 0.25rem;
+  }
+
+  .timeline-body h3 {
+    font-size: var(--text-lg);
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-meta {
+    font-size: var(--text-sm);
+    color: var(--ink-subtle);
+    margin-bottom: 0.65rem;
+  }
+
+  .timeline-details {
+    font-size: var(--text-base);
+    max-width: 54ch;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-group {
+    min-width: 0;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    padding: 1.25rem;
+    border-radius: var(--radius);
+  }
+
+  .skill-title {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.85rem;
+  }
+
+  .skill-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: var(--text-sm);
+    color: var(--ink);
+  }
+
+  .cert-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .cert-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem 1.5rem;
+    padding-block: 0.95rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cert-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .cert-title {
+    font-size: var(--text-base);
+    color: var(--ink);
+  }
+
+  .cert-meta {
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+  }
+
+  .cert-link {
+    font-size: var(--text-xs);
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .cert-link:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 860px) {
+    .section-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .timeline-item {
+      grid-template-columns: 120px 1fr;
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .page-title {
+      max-width: none;
+    }
+
+    .timeline-item {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.4rem;
+    }
+
+    .skills-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cert-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.45rem;
+    }
+
+    .hero-actions {
+      width: 100%;
+    }
+
+    .hero-actions :global(a),
+    .hero-actions :global(button) {
+      width: 100%;
+    }
+  }
+</style>

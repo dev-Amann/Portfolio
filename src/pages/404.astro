@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+---
+
+<BaseLayout title={`Page Not Found — ${siteConfig.name}`} description="The requested page could not be found.">
+  <section class="not-found container">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="font-serif">This page does not exist.</h1>
+    <p class="not-found-copy">
+      The link may be outdated or the address might have a typo. You can return to the home page
+      or browse selected projects.
+    </p>
+    <div class="not-found-actions">
+      <a href="/" class="btn-primary">Back to Home</a>
+      <a href="/work" class="btn-secondary">View Work</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(5rem, 12vw, 8rem);
+  }
+
+  .not-found h1 {
+    font-size: var(--text-3xl);
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .not-found-copy {
+    max-width: 48ch;
+    font-size: var(--text-lg);
+    margin-bottom: 2rem;
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+</style>

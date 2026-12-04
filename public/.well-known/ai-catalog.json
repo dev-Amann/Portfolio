@@ -1,0 +1,20 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Aman Singh — Portfolio"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:amann-singh.vercel.app:docs:llms",
+      "displayName": "Portfolio Overview (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://amann-singh.vercel.app/llms.txt"
+    },
+    {
+      "identifier": "urn:air:amann-singh.vercel.app:web:home",
+      "displayName": "Aman Singh Portfolio Home",
+      "type": "text/html",
+      "url": "https://amann-singh.vercel.app/"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+:root {
+  /* Editorial Print Palette (Light Default) */
+  --bg: #F7F5F0;
+  --bg-elevated: #EFECE4;
+  --surface: #FCFBF8;
+  --ink: #161616;
+  --ink-muted: #5A5751;
+  --ink-subtle: #6E6960;
+  --border: #DDD8CE;
+  --border-strong: #B6AFA3;
+  --accent: #1F4E3D;
+  --accent-hover: #15382B;
+  --accent-ink: #FCFBF8;
+  --accent-soft: rgba(31, 78, 61, 0.08);
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Fluid Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.97rem;
+  --text-lg: clamp(0.98rem, 1.2vw + 0.72rem, 1.125rem);
+  --text-xl: clamp(1.15rem, 1.5vw + 0.8rem, 1.375rem);
+  --text-2xl: clamp(1.35rem, 2.2vw + 0.85rem, 1.85rem);
+  --text-3xl: clamp(1.65rem, 3.8vw + 0.75rem, 3.1rem);
+
+  /* Layout */
+  --container-max: 980px;
+  --reading-max: 64ch;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --radius: 3px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 180ms;
+}
+
+:root[data-theme='dark'] {
+  /* Architectural Graphite Palette (Dark) */
+  --bg: #121211;
+  --bg-elevated: #1C1C1A;
+  --surface: #181816;
+  --ink: #ECE8DF;
+  --ink-muted: #A6A197;
+  --ink-subtle: #8E897F;
+  --border: #2A2925;
+  --border-strong: #413E38;
+  --accent: #74B495;
+  --accent-hover: #8DC5AA;
+  --accent-ink: #121211;
+  --accent-soft: rgba(116, 180, 149, 0.12);
+}

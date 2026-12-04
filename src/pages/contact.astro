@@ -1,0 +1,478 @@
+const hasDirectForm = Boolean(siteConfig.web3formsKey);
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+const hasDirectForm = Boolean(siteConfig.web3formsKey);
+---
+
+<BaseLayout
+  title={`Contact — ${siteConfig.name}`}
+  description={`Contact ${siteConfig.name} for Junior Web Developer, Python Developer, and Full-Stack entry-level roles in Mumbai or remote.`}
+>
+  <section class="page-hero container">
+    <p class="eyebrow">Contact</p>
+    <h1 class="font-serif page-title">Let us connect about a role or project.</h1>
+    <p class="page-subtitle">
+      {siteConfig.availability}. Based in {siteConfig.location} and open to remote or Mumbai-based
+      opportunities.
+    </p>
+  </section>
+
+  <div class="container">
+    <hr class="section-rule" />
+  </div>
+
+  <section class="contact-section container">
+    <div class="contact-grid">
+      <div class="contact-details">
+        <div class="detail-block">
+          <p class="eyebrow">Direct Email</p>
+          {
+            siteConfig.emailIsPlaceholder ? (
+              <p class="email-placeholder">
+                Professional email address will be added shortly. In the meantime, please message me
+                on LinkedIn.
+              </p>
+            ) : (
+              <>
+                <p class="email-address font-mono" id="email-text">
+                  {siteConfig.email}
+                </p>
+                <div class="email-actions">
+                  <a href={`mailto:${siteConfig.email}`} class="btn-primary">
+                    Open email client
+                  </a>
+                  <button type="button" class="btn-secondary" id="copy-email-btn">
+                    Copy address
+                  </button>
+                </div>
+                <p class="copy-feedback font-mono" id="copy-feedback" aria-live="polite" />
+              </>
+            )
+          }
+        </div>
+
+        <div class="detail-block">
+          <p class="eyebrow">Profiles</p>
+          <ul class="profile-list">
+            <li>
+              <span>GitHub</span>
+              <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">
+                {siteConfig.githubHandle} &#8599;
+              </a>
+            </li>
+            <li>
+              <span>LinkedIn</span>
+              <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer">
+                {siteConfig.linkedinHandle} &#8599;
+              </a>
+            </li>
+            <li>
+              <span>Location</span>
+              <span class="detail-plain">{siteConfig.location}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="detail-block">
+          <p class="eyebrow">Target Roles</p>
+          <ul class="tag-list roles-tags">
+            {siteConfig.targetRoles.map((role) => <li class="tag">{role}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <p class="eyebrow form-eyebrow">Quick Message</p>
+        <p class="form-note">
+          {
+            siteConfig.emailIsPlaceholder
+              ? 'Once my email address is configured, this form drafts a direct email. Until then, reach me quickly on LinkedIn.'
+              : hasDirectForm
+                ? 'Send a message directly using the form below—it delivers straight to my inbox.'
+                : 'Fill out the fields below to prepare a pre-filled message in your default email client.'
+          }
+        </p>
+
+        <form class="contact-form" id="contact-form">
+          <input type="checkbox" name="botcheck" class="hidden-botcheck" tabindex="-1" autocomplete="off" />
+          <div class="field">
+            <label for="sender-name">Your name</label>
+            <input
+              id="sender-name"
+              name="name"
+              type="text"
+              required
+              autocomplete="name"
+              placeholder="Recruiter or hiring manager name"
+            />
+          </div>
+
+          <div class="field">
+            <label for="sender-email">Your email</label>
+            <input
+              id="sender-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="name@company.com"
+            />
+          </div>
+
+          <div class="field">
+            <label for="sender-message">Message</label>
+            <textarea
+              id="sender-message"
+              name="message"
+              rows="5"
+              required
+              placeholder="Role details, interview availability, or project context..."
+            ></textarea>
+          </div>
+
+          {
+            siteConfig.emailIsPlaceholder ? (
+              <a
+                href={siteConfig.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+              >
+                Message on LinkedIn &#8599;
+              </a>
+            ) : (
+              <button type="submit" class="btn-primary" id="submit-btn">
+                {hasDirectForm ? 'Send message' : 'Prepare email'} &#8594;
+              </button>
+            )
+          }
+          <p class="form-status font-mono" id="form-status" aria-live="polite"></p>
+        </form>
+
+        <p class="form-faster-note">
+          For a faster reply, feel free to message me on{' '}
+          <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>{' '}
+          or email me directly at{' '}
+          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script
+  define:vars={{
+    targetEmail: siteConfig.email,
+    isPlaceholder: siteConfig.emailIsPlaceholder,
+    web3formsKey: siteConfig.web3formsKey,
+  }}
+>
+  const copyBtn = document.getElementById('copy-email-btn');
+  const feedback = document.getElementById('copy-feedback');
+
+  if (copyBtn && feedback && !isPlaceholder) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(targetEmail);
+        copyBtn.textContent = 'Copied';
+        feedback.textContent = 'Email address copied to clipboard.';
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy address';
+          feedback.textContent = '';
+        }, 2400);
+      } catch {
+        feedback.textContent = `Copy unavailable — please use ${targetEmail}`;
+      }
+    });
+  }
+
+  const form = document.getElementById('contact-form');
+  const formStatus = document.getElementById('form-status');
+  const submitBtn = document.getElementById('submit-btn');
+
+  if (form instanceof HTMLFormElement && formStatus && !isPlaceholder) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      const message = String(data.get('message') ?? '').trim();
+      const botcheck = Boolean(data.get('botcheck'));
+
+      if (botcheck) return;
+
+      if (!name || !email || !message) {
+        formStatus.textContent = 'Please complete all fields.';
+        return;
+      }
+
+      if (web3formsKey) {
+        if (submitBtn instanceof HTMLButtonElement) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending...';
+        }
+        formStatus.textContent = '';
+
+        try {
+          const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({
+              access_key: web3formsKey,
+              subject: `Portfolio inquiry from ${name}`,
+              from_name: name,
+              name,
+              email,
+              message,
+              botcheck: false,
+            }),
+          });
+
+          const result = await response.json();
+          if (response.ok && result.success) {
+            form.reset();
+            formStatus.textContent = 'Message sent. Thank you—I will reply soon.';
+          } else {
+            formStatus.textContent =
+              result.message || `Could not send automatically. Please email ${targetEmail} directly.`;
+          }
+        } catch {
+          formStatus.textContent = `Network error. Please email ${targetEmail} directly.`;
+        } finally {
+          if (submitBtn instanceof HTMLButtonElement) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send message →';
+          }
+        }
+        return;
+      }
+
+      const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+      formStatus.textContent = 'Opening your default email client with the message pre-filled.';
+    });
+  }
+</script>
+
+<style>
+  .page-hero {
+    padding-block: clamp(2.25rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+  }
+
+  .page-title {
+    font-size: var(--text-3xl);
+    max-width: 17ch;
+    margin-top: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .page-subtitle {
+    font-size: var(--text-lg);
+    max-width: 56ch;
+  }
+
+  .contact-section {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .contact-grid > * {
+    min-width: 0;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    min-width: 0;
+  }
+
+  .email-placeholder {
+    margin-top: 0.6rem;
+    font-size: var(--text-sm);
+    max-width: 42ch;
+  }
+
+  .email-address {
+    font-size: var(--text-lg);
+    color: var(--ink);
+    margin-top: 0.6rem;
+    margin-bottom: 1.15rem;
+    word-break: break-word;
+  }
+
+  .email-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .copy-feedback {
+    margin-top: 0.65rem;
+    min-height: 1.2em;
+    font-size: var(--text-xs);
+    color: var(--accent);
+  }
+
+  .profile-list {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .profile-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--text-sm);
+  }
+
+  .profile-list li > span:first-child {
+    color: var(--ink-subtle);
+  }
+
+  .profile-list a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .profile-list a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .detail-plain {
+    color: var(--ink);
+  }
+
+  .roles-tags {
+    margin-top: 0.75rem;
+  }
+
+  .contact-form-wrap {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border-radius: var(--radius);
+  }
+
+  .form-eyebrow {
+    margin-bottom: 0.5rem;
+  }
+
+  .form-note {
+    font-size: var(--text-sm);
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .field label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    color: var(--ink);
+    background-color: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 0.65rem 0.8rem;
+    transition: border-color var(--duration) var(--ease);
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .hidden-botcheck {
+    display: none;
+  }
+
+  .form-status {
+    min-height: 1.2em;
+    font-size: var(--text-xs);
+    color: var(--accent);
+  }
+
+  .form-faster-note {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  .form-faster-note a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .form-faster-note a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 860px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .page-title {
+      max-width: none;
+    }
+
+    .profile-list li {
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+    }
+
+    .email-actions {
+      width: 100%;
+    }
+
+    .email-actions :global(a),
+    .email-actions :global(button) {
+      width: 100%;
+    }
+  }
+</style>
