@@ -8,11 +8,13 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title = `${siteConfig.name} — ${siteConfig.role}`,
-  description = siteConfig.intro,
+  description = siteConfig.seoDescription,
+  noindex = false,
 } = Astro.props;
 
 const baseUrl = Astro.site?.toString() ?? siteConfig.portfolioUrl;
@@ -46,17 +48,16 @@ const personSchema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={siteConfig.name} />
-    <meta name="robots" content="index, follow" />
-    <!-- Google Search Console: replace content with your verification token when ready -->
-    <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_TOKEN" /> -->
-    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="google-site-verification" content="_deBXi9e68IeWb1vxw2SQzHBOfbkh0VJ_kL8g1MRUBA" />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
     <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
+    {!noindex && <meta property="og:url" content={canonicalURL} />}
 
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />

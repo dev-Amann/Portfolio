@@ -10,7 +10,7 @@ const publishedProjects = (
 const featuredProjects = publishedProjects.filter((p) => p.data.featured);
 ---
 
-<BaseLayout title={`${siteConfig.name} — ${siteConfig.role}`} description={siteConfig.intro}>
+<BaseLayout title={`${siteConfig.name} — ${siteConfig.role}`} description={siteConfig.seoDescription}>
   <section class="hero container">
     <p class="eyebrow">B.Sc. IT &rsquo;26 &middot; MCA Candidate &middot; {siteConfig.location}</p>
     <h1 class="font-serif hero-title">{siteConfig.headline}</h1>

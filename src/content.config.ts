@@ -10,6 +10,7 @@ const projects = defineCollection({
     category: z.string(),
     role: z.string(),
     summary: z.string(),
+    seoDescription: z.string().optional(),
     stack: z.array(z.string()),
     repoUrl: z.string().optional(),
     liveUrl: z.string().optional(),

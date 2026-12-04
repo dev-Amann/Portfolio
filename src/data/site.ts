@@ -5,6 +5,8 @@ export const siteConfig = {
   headline: 'B.Sc. IT graduate focused on Python backends and web software.',
   intro:
     'I graduated with a B.Sc. in Information Technology from VIVA College (University of Mumbai) in 2026 and am currently pursuing an MCA from IGNOU. My primary focus is Python backend development, REST APIs, relational databases, and React-based web interfaces—working toward full-stack and AI engineering.',
+  seoDescription:
+    'Aman Singh — 2026 B.Sc. IT graduate and MCA student in Mumbai building Python backends (Flask, FastAPI), REST APIs, MySQL databases, and React web apps.',
   location: 'Mumbai, Maharashtra, India',
   availability: 'Open to entry-level roles (Junior Web, Python, Full-Stack, IT Trainee)',
   targetRoles: [

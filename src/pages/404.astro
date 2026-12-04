@@ -3,7 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../data/site';
 ---
 
-<BaseLayout title={`Page Not Found — ${siteConfig.name}`} description="The requested page could not be found.">
+<BaseLayout
+  title={`Page Not Found — ${siteConfig.name}`}
+  description="The requested page could not be found."
+  noindex={true}
+>
   <section class="not-found container">
     <p class="eyebrow">Error 404</p>
     <h1 class="font-serif">This page does not exist.</h1>

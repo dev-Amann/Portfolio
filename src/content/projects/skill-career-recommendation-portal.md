@@ -4,6 +4,7 @@ year: '2026'
 category: 'Full-Stack'
 role: 'B.Sc. IT Final-Year Project'
 summary: 'A web-based career recommendation platform that helps students identify suitable career paths using rule-based matching on their skills, interests, and educational background.'
+seoDescription: 'B.Sc. IT final-year project: a career recommendation web portal built with Python, Flask, FastAPI, React.js, MySQL, and JWT authentication.'
 stack: ['Python', 'Flask', 'FastAPI', 'React.js', 'MySQL', 'JWT', 'Razorpay', 'Jitsi']
 repoUrl: ''
 liveUrl: ''
