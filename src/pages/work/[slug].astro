@@ -114,28 +114,28 @@ const projectSchemas = [
       <hr class="section-rule" />
     </div>
 
-    {
-      nextProject && nextProject.id !== project.id ? (
-        <nav class="next-project container" aria-label="Next project">
-          <p class="eyebrow">Next Project</p>
-          <a href={`/work/${nextProject.id}`} class="next-link">
-            <span class="font-serif next-title">{nextProject.data.title}</span>
-            <span class="font-mono next-arrow">View case study &#8594;</span>
-          </a>
-        </nav>
-      ) : (
-        <nav class="next-project container" aria-label="Related pages">
+    <nav class="next-project container" aria-label="Related pages">
+      {
+        nextProject && nextProject.id !== project.id ? (
+          <>
+            <p class="eyebrow">Next Project</p>
+            <a href={`/work/${nextProject.id}`} class="next-link">
+              <span class="font-serif next-title">{nextProject.data.title}</span>
+              <span class="font-mono next-arrow">View case study &#8594;</span>
+            </a>
+          </>
+        ) : (
           <a href="/work" class="next-link">
             <span class="font-serif next-title">Back to all projects</span>
             <span class="font-mono next-arrow">Work index &#8594;</span>
           </a>
-          <p class="case-related-links">
-            Review my <a href="/about">skills and B.Sc. IT / MCA background</a> or{' '}
-            <a href="/contact">contact me</a> about Python and full-stack roles.
-          </p>
-        </nav>
-      )
-    }
+        )
+      }
+      <p class="case-related-links">
+        Review my <a href="/about">skills and B.Sc. IT / MCA background</a> or{' '}
+        <a href="/contact">contact me</a> about Python and full-stack roles.
+      </p>
+    </nav>
   </article>
 </BaseLayout>
 

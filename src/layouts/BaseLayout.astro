@@ -1,7 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { siteConfig } from '../data/site';
+import { siteConfig, skillGroups } from '../data/site';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
@@ -26,6 +26,8 @@ const canonicalPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.repl
 const canonicalURL = new URL(canonicalPath, `${baseUrl}/`);
 const ogImageURL = new URL('/og-image.png', `${baseUrl}/`);
 
+const knowsAbout = Array.from(new Set(skillGroups.flatMap((group) => group.items)));
+
 const personEntity = {
   '@type': 'Person',
   '@id': `${baseUrl}/#person`,
@@ -48,20 +50,7 @@ const personEntity = {
     '@type': 'CollegeOrUniversity',
     name: 'Indira Gandhi National Open University (IGNOU)',
   },
-  knowsAbout: [
-    'Python',
-    'Flask',
-    'FastAPI',
-    'REST API Development',
-    'React.js',
-    'MySQL',
-    'PostgreSQL',
-    'PHP',
-    'Laravel',
-    'JavaScript',
-    'HTML5',
-    'CSS3',
-  ],
+  knowsAbout,
 };
 
 const extraSchemas = structuredData
