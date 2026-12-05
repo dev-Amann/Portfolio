@@ -1,14 +1,14 @@
 # Aman Singh — Portfolio
 
-> Personal portfolio of Aman Singh, a 2026 B.Sc. IT graduate (VIVA College, University of Mumbai) and MCA candidate (IGNOU) based in Mumbai, India, focused on Python backend development and full-stack web applications.
+> Personal portfolio of Aman Singh, a 2026 B.Sc. IT graduate (VIVA College, University of Mumbai) and MCA candidate (IGNOU) based in Mumbai, India, focused on Python backend development, REST APIs (Flask, FastAPI), SQL databases, and full-stack web applications.
 
 ## Pages
 
-- [Home](https://amann-singh.vercel.app/): Overview, education summary, featured project, and technical stack.
-- [Work](https://amann-singh.vercel.app/work): Index of documented academic and personal projects.
-- [Skill-Based Career Recommendation Portal](https://amann-singh.vercel.app/work/skill-career-recommendation-portal): B.Sc. IT final-year project built with Python, Flask, FastAPI, React.js, and MySQL.
-- [About](https://amann-singh.vercel.app/about): Education timeline (MCA, B.Sc. IT, HSC), technical stack, and certifications.
-- [Contact](https://amann-singh.vercel.app/contact): Direct email (`amancsingh05@gmail.com`), GitHub, LinkedIn, target roles, and contact form.
+- [Home](https://amannn.vercel.app/): Overview, education summary, featured project, and technical stack.
+- [Work](https://amannn.vercel.app/work): Index of documented academic and personal projects.
+- [Skill-Based Career Recommendation Portal](https://amannn.vercel.app/work/skill-career-recommendation-portal): B.Sc. IT final-year project built with Python, Flask, FastAPI, React.js, and MySQL.
+- [About](https://amannn.vercel.app/about): Education timeline (MCA, B.Sc. IT, HSC), technical stack, and certifications.
+- [Contact](https://amannn.vercel.app/contact): Direct email (`amancsingh05@gmail.com`), GitHub, LinkedIn, target roles, and contact form.
 
 ## Profiles
 

@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
 export const GET: APIRoute = async ({ site }) => {
-  const baseUrl = (site?.toString() ?? 'https://amann-singh.vercel.app').replace(/\/$/, '');
+  const baseUrl = (site?.toString() ?? 'https://amannn.vercel.app').replace(/\/$/, '');
   const projects = await getCollection('projects', ({ data }) => data.published);
 
   const staticRoutes = ['', '/work', '/about', '/contact'];

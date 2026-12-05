@@ -1,12 +1,12 @@
 export const siteConfig = {
   name: 'Aman Singh',
   shortName: 'Aman Singh',
-  role: 'Python & Full-Stack Web Developer',
+  role: 'Python Backend & Full-Stack Web Developer',
   headline: 'B.Sc. IT graduate focused on Python backends and web software.',
   intro:
-    'I graduated with a B.Sc. in Information Technology from VIVA College (University of Mumbai) in 2026 and am currently pursuing an MCA from IGNOU. My primary focus is Python backend development, REST APIs, relational databases, and React-based web interfaces—working toward full-stack and AI engineering.',
+    'I am Aman Singh, a 2026 B.Sc. in Information Technology graduate from VIVA College (University of Mumbai) currently pursuing an MCA from IGNOU. My primary focus is Python backend development, REST APIs with Flask and FastAPI, MySQL and PostgreSQL databases, and React.js web interfaces.',
   seoDescription:
-    'Aman Singh — 2026 B.Sc. IT graduate and MCA student in Mumbai building Python backends (Flask, FastAPI), REST APIs, MySQL databases, and React web apps.',
+    'Aman Singh is a 2026 B.Sc. IT graduate and MCA student in Mumbai building Python REST APIs (Flask, FastAPI), MySQL databases, and React web applications.',
   location: 'Mumbai, Maharashtra, India',
   availability: 'Open to entry-level roles (Junior Web, Python, Full-Stack, IT Trainee)',
   targetRoles: [
@@ -25,7 +25,9 @@ export const siteConfig = {
   githubHandle: 'dev-Amann',
   linkedin: 'https://www.linkedin.com/in/aman-singh1/',
   linkedinHandle: 'in/aman-singh1',
-  portfolioUrl: 'https://amann-singh.vercel.app',
+  portfolioUrl: 'https://amannn.vercel.app',
+  // Optional: paste Bing Webmaster Tools verification token (content of msvalidate.01) when available
+  bingVerificationToken: '',
   // Drop your PDF in public/aman-singh-resume.pdf and set '/aman-singh-resume.pdf'
   resumePath: '',
   nav: [

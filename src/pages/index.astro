@@ -8,9 +8,32 @@ const publishedProjects = (
 ).sort((a, b) => a.data.order - b.data.order);
 
 const featuredProjects = publishedProjects.filter((p) => p.data.featured);
+const baseUrl = siteConfig.portfolioUrl.replace(/\/$/, '');
+
+const homeSchemas = [
+  {
+    '@type': 'WebSite',
+    '@id': `${baseUrl}/#website`,
+    url: `${baseUrl}/`,
+    name: `${siteConfig.name} — Python Backend & Full-Stack Developer Portfolio`,
+    description: siteConfig.seoDescription,
+    publisher: { '@id': `${baseUrl}/#person` },
+  },
+  {
+    '@type': 'ProfilePage',
+    '@id': `${baseUrl}/#profilepage`,
+    url: `${baseUrl}/`,
+    name: `${siteConfig.name} — Portfolio`,
+    mainEntity: { '@id': `${baseUrl}/#person` },
+  },
+];
 ---
 
-<BaseLayout title={`${siteConfig.name} — ${siteConfig.role}`} description={siteConfig.seoDescription}>
+<BaseLayout
+  title={`${siteConfig.name} — ${siteConfig.role} Portfolio`}
+  description={siteConfig.seoDescription}
+  structuredData={homeSchemas}
+>
   <section class="hero container">
     <p class="eyebrow">B.Sc. IT &rsquo;26 &middot; MCA Candidate &middot; {siteConfig.location}</p>
     <h1 class="font-serif hero-title">{siteConfig.headline}</h1>
@@ -94,8 +117,9 @@ const featuredProjects = publishedProjects.filter((p) => p.data.featured);
         <p class="eyebrow">Core Stack</p>
         <h2 class="font-serif section-title">Tools I actually use</h2>
         <p class="overview-copy">
-          Focused on Python web backends, SQL databases, and frontend fundamentals. No inflated
-          buzzwords—only technologies I have built with or am actively studying.
+          Focused on Python REST API backends with Flask and FastAPI, MySQL and PostgreSQL
+          databases, and React.js frontend fundamentals. Full education and coursework details are
+          on the About page.
         </p>
         <a href="/about" class="read-link">Education, skills &amp; certifications &#8594;</a>
       </div>

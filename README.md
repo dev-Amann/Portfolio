@@ -2,7 +2,7 @@
 
 Personal multipage developer portfolio built with [Astro](https://astro.build/) and vanilla CSS. Designed with a Light editorial theme by default, an instant Dark mode toggle, and zero third-party UI frameworks.
 
-Live URL: [amann-singh.vercel.app](https://amann-singh.vercel.app)
+Live URL: [amannn.vercel.app](https://amannn.vercel.app)
 
 ## Features
 

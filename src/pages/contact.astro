@@ -3,18 +3,40 @@ const hasDirectForm = Boolean(siteConfig.web3formsKey);
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../data/site';
 const hasDirectForm = Boolean(siteConfig.web3formsKey);
+const baseUrl = siteConfig.portfolioUrl.replace(/\/$/, '');
+
+const contactSchemas = [
+  {
+    '@type': 'ContactPage',
+    url: `${baseUrl}/contact`,
+    name: `Contact ${siteConfig.name} — Python & Full-Stack Web Developer`,
+    description:
+      'Contact Aman Singh in Mumbai for Junior Web Developer, Python Backend Developer, and Full-Stack roles via direct email, LinkedIn, GitHub, or web form.',
+    mainEntity: { '@id': `${baseUrl}/#person` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Contact', item: `${baseUrl}/contact` },
+    ],
+  },
+];
 ---
 
 <BaseLayout
-  title={`Contact — ${siteConfig.name}`}
-  description={`Contact ${siteConfig.name} for Junior Web Developer, Python Developer, and Full-Stack entry-level roles in Mumbai or remote.`}
+  title={`Contact ${siteConfig.name} — Python & Full-Stack Web Developer`}
+  description="Contact Aman Singh in Mumbai for Junior Web Developer, Python Backend Developer, and Full-Stack roles via direct email, LinkedIn, GitHub, or web form."
+  structuredData={contactSchemas}
 >
   <section class="page-hero container">
     <p class="eyebrow">Contact</p>
     <h1 class="font-serif page-title">Let us connect about a role or project.</h1>
     <p class="page-subtitle">
       {siteConfig.availability}. Based in {siteConfig.location} and open to remote or Mumbai-based
-      opportunities.
+      opportunities. You can also review my{' '}
+      <a href="/work" class="inline-prose-link">projects</a> or{' '}
+      <a href="/about" class="inline-prose-link">education and skills</a>.
     </p>
   </section>
 
@@ -274,6 +296,12 @@ const hasDirectForm = Boolean(siteConfig.web3formsKey);
   .page-subtitle {
     font-size: var(--text-lg);
     max-width: 56ch;
+  }
+
+  .inline-prose-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .contact-section {

@@ -5,16 +5,16 @@
   },
   "entries": [
     {
-      "identifier": "urn:air:amann-singh.vercel.app:docs:llms",
+      "identifier": "urn:air:amannn.vercel.app:docs:llms",
       "displayName": "Portfolio Overview (llms.txt)",
       "type": "text/markdown",
-      "url": "https://amann-singh.vercel.app/llms.txt"
+      "url": "https://amannn.vercel.app/llms.txt"
     },
     {
-      "identifier": "urn:air:amann-singh.vercel.app:web:home",
+      "identifier": "urn:air:amannn.vercel.app:web:home",
       "displayName": "Aman Singh Portfolio Home",
       "type": "text/html",
-      "url": "https://amann-singh.vercel.app/"
+      "url": "https://amannn.vercel.app/"
     }
   ]
 }

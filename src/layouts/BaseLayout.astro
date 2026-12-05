@@ -9,23 +9,30 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  ogType?: 'website' | 'profile' | 'article';
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
   title = `${siteConfig.name} — ${siteConfig.role}`,
   description = siteConfig.seoDescription,
   noindex = false,
+  ogType = 'website',
+  structuredData,
 } = Astro.props;
 
-const baseUrl = Astro.site?.toString() ?? siteConfig.portfolioUrl;
-const canonicalURL = new URL(Astro.url.pathname, baseUrl);
+const baseUrl = (Astro.site?.toString() ?? siteConfig.portfolioUrl).replace(/\/$/, '');
+const canonicalPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/+$/, '');
+const canonicalURL = new URL(canonicalPath, `${baseUrl}/`);
+const ogImageURL = new URL('/og-image.png', `${baseUrl}/`);
 
-const personSchema = {
-  '@context': 'https://schema.org',
+const personEntity = {
   '@type': 'Person',
+  '@id': `${baseUrl}/#person`,
   name: siteConfig.name,
-  url: siteConfig.portfolioUrl,
+  url: `${baseUrl}/`,
   jobTitle: siteConfig.role,
+  description: siteConfig.seoDescription,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Mumbai',
@@ -37,6 +44,35 @@ const personSchema = {
     '@type': 'CollegeOrUniversity',
     name: 'VIVA College, University of Mumbai',
   },
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Indira Gandhi National Open University (IGNOU)',
+  },
+  knowsAbout: [
+    'Python',
+    'Flask',
+    'FastAPI',
+    'REST API Development',
+    'React.js',
+    'MySQL',
+    'PostgreSQL',
+    'PHP',
+    'Laravel',
+    'JavaScript',
+    'HTML5',
+    'CSS3',
+  ],
+};
+
+const extraSchemas = structuredData
+  ? Array.isArray(structuredData)
+    ? structuredData
+    : [structuredData]
+  : [];
+
+const jsonLdGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [personEntity, ...extraSchemas],
 };
 ---
 
@@ -50,21 +86,40 @@ const personSchema = {
     <meta name="author" content={siteConfig.name} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <meta name="google-site-verification" content="_deBXi9e68IeWb1vxw2SQzHBOfbkh0VJ_kL8g1MRUBA" />
+    {
+      siteConfig.bingVerificationToken && (
+        <meta name="msvalidate.01" content={siteConfig.bingVerificationToken} />
+      )
+    }
     {!noindex && <link rel="canonical" href={canonicalURL} />}
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
-    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:site_name" content={`${siteConfig.name} Portfolio`} />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     {!noindex && <meta property="og:url" content={canonicalURL} />}
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content={`${siteConfig.name} — ${siteConfig.role} Portfolio`}
+    />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
 
     <meta name="theme-color" content="#F7F5F0" id="theme-color-meta" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
     <script is:inline>
       (function () {
         try {
@@ -94,7 +149,7 @@ const personSchema = {
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
       />
     </noscript>
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />}
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
